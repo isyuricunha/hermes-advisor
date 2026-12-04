@@ -1,0 +1,10 @@
+name: advisor
+version: "2.0.0"
+description: "Independent reviewer tool for Hermes: the agent consults a stronger model (auxiliary.advisor_review) at decision points, with a bounded session transcript forwarded automatically, and gets short advice back as the tool result."
+author: "Yuri Cunha"
+license: "AGPL-3.0-only"
+provides_tools:
+  - advisor
+provides_hooks:
+  - pre_llm_call
+  - post_api_request
