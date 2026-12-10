@@ -2,6 +2,16 @@
 
 An independent reviewer for Hermes Agent, inspired by the public [Anthropic advisor-tool pattern](https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool). This is a client-side Hermes plugin, not Anthropic's hosted advisor tool. It consults a separately configured model at decision points and returns concise guidance. It does not delegate execution.
 
+## Purpose and use cases
+
+Give the working agent a separate perspective at important decision points. The advisor returns concise guidance from a configured reviewer model; the primary agent retains responsibility for the decision and implementation.
+
+Typical use cases:
+
+- Compare competing architectural designs before committing to a migration.
+- Ask for a second opinion on a difficult diagnosis, security concern, or implementation plan.
+- Review a risky decision using a separately authorized model and bounded conversation context.
+
 ## Install
 
     hermes plugins install isyuricunha/hermes-advisor --enable
