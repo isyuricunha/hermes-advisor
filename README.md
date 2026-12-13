@@ -16,7 +16,7 @@ Typical use cases:
 
     hermes plugins install isyuricunha/hermes-advisor --enable
 
-Requires a Hermes build with native plugin LLM access, auxiliary-task registration, hooks, system-prompt sections and bundled skills. The plugin is disabled for review calls by default until explicitly enabled. Configure an authorized auxiliary model and review its data policy:
+Requires Hermes Agent 1.0.0 or a compatible later 1.x release with native plugin LLM access, auxiliary-task registration, hooks, system-prompt sections and bundled skills. The plugin is disabled for review calls by default until explicitly enabled. Configure an authorized auxiliary model and review its data policy:
 
     auxiliary:
       advisor_review:
