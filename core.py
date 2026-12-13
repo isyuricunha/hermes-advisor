@@ -512,7 +512,9 @@ def _short(text: str, limit: int) -> str:
 class Advisor:
     def __init__(self, *, llm: Any, settings_loader: Callable[[], Settings], stats: Stats,
                  redactor: Callable[[str], Optional[str]], capture: Optional[SessionCapture] = None,
-                 budget: Optional[CallBudget] = None, clock: Callable[[], float] = time.monotonic) -> None:
+                 budget: Optional[CallBudget] = None, clock: Callable[[], float] = time.monotonic,
+                 task_key: str = TASK_KEY) -> None:
+        self.task_key = task_key
         self.llm = llm
         self.load_settings = settings_loader
         self.stats = stats
@@ -558,7 +560,7 @@ class Advisor:
 
         started = self.clock()
         try:
-            result = self.llm.complete(request, task=TASK_KEY, max_tokens=settings.max_tokens,
+            result = self.llm.complete(request, task=self.task_key, max_tokens=settings.max_tokens,
                                        timeout=float(settings.timeout_seconds), purpose="advisor")
         except Exception as exc:  # provider down, trust error, timeout...
             base["latency_s"] = round(self.clock() - started, 1)

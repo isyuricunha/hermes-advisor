@@ -43,6 +43,10 @@ The integration uses version-sensitive Hermes transcript accessors, with capture
 
 AGPL-3.0-only.
 
+## Local preferences
+
+Under `plugins.entries.advisor.settings`, use `route` for a profile-specific auxiliary slot and toolset such as `project_advisor`. Use a lowercase identifier ending in `_advisor` and keep the toolset enabled on the desired platforms. The default is `advisor_review`. Use `report_guidance` to customize the final line of the reporting instructions. Redaction and call limits still apply. Reload plugins after editing these settings.
+
 ## Release automation
 
 After the test jobs pass on `main`, the workflow runs `@semantic-release/core` with locked dependencies under `release/`. Conventional Commits determine the next stable version. A release updates the version stamps and changelog, then verifies the Git tag and GitHub release. CI and documentation changes alone do not require a version bump.

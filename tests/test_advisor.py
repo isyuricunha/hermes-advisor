@@ -59,3 +59,19 @@ class AdvisorTests(unittest.TestCase):
         self.assertIn("error",json.loads(result))
         self.assertNotIn("synthetic confidential detail",result)
         self.assertNotIn("synthetic confidential detail",str(stats.record.call_args))
+
+class ProfileRouteTests(unittest.TestCase):
+    def test_aux_task_matches_platform_toolset_and_status(self):
+        ctx = Mock()
+        cfg = {"route": "audit_advisor", "report_guidance": "Report decisions.", "enabled": True}
+        ctx.get_config.side_effect = lambda key, default: cfg.get(key, default)
+        plugin.register(ctx)
+        self.assertEqual(ctx.register_auxiliary_task.call_args.args[0], "audit_advisor")
+        self.assertEqual(ctx.register_tool.call_args.kwargs["toolset"], "audit_advisor")
+        self.assertTrue(ctx.register_system_prompt_section.call_args.args[1]({}).endswith("Report decisions."))
+
+    def test_unrelated_task_name_is_rejected(self):
+        ctx = Mock()
+        ctx.get_config.side_effect = lambda key, default: "other" if key == "route" else default
+        plugin.register(ctx)
+        self.assertEqual(ctx.register_auxiliary_task.call_args.args[0], "advisor_review")
